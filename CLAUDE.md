@@ -4,6 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-- The repository is nearly empty: the only tracked file is `README.md` (a one-line description: a personal portfolio website built with Claude Code). There is a single commit on `main`.
-- No application code, package manifest, build system, linter, or test setup exists yet, so there are no build, lint, or test commands to document.
-- Once a stack is chosen and added, update this file with the actual dev, build, lint, and single-test commands, and describe the high-level structure (pages/routes, content sources, styling, deployment) once it spans more than one file.
+- The site is a single static file, `index.html`, with inline `<style>`. No JavaScript, external libraries, CDNs, or web fonts are used; keep it that way.
+- Open `index.html` directly in a browser to preview. There is no build, lint, or test setup.
+- Language switching is CSS-only: two hidden radio inputs (`#lang-en`, `#lang-ko`) must stay direct siblings of `.page`. Each piece of bilingual text is a `<span class="en">` / `<span class="ko">` pair, and the active language is chosen through `:checked ~ .page` selectors. The page always starts in English, and `<html lang="en">` is fixed.
+- Project cards 2 and 3 are placeholders, and JangDan has no link yet. HTML comments mark where links and details go.
